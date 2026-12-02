@@ -89,8 +89,10 @@ tampermonkey/
 
 1. 浏览器安装 Tampermonkey 扩展
 2. 选择一种安装方式：
-   - 打开 `https://raw.githubusercontent.com/ChenRue/tampermonkey/main/src/<脚本名>.js`，Tampermonkey 会接管安装
-   - 或在面板里新建脚本，把 `src/` 下文件内容整体粘贴，`Ctrl/Cmd + S` 保存
+   - Tampermonkey 面板「实用工具 → Install from URL」，填 `https://raw.githubusercontent.com/ChenRue/tampermonkey/main/src/<脚本名>.js`
+   - 或把 `src/` 下文件内容粘贴到面板新建脚本，`Ctrl/Cmd + S` 保存
+   - 或在本地起 `python3 -m http.server` 提供 `.user.js` 文件，再用浏览器打开该地址
+   - 注意：直接在浏览器打开 raw 链接只会显示源码（`Content-Type: text/plain`），不会触发安装
 3. 打开目标站点验证：GitHub 界面变中文、文件行出现加速下载入口、`Shift+F` 出现拾取浮层
 
 ---
