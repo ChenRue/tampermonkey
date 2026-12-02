@@ -14,7 +14,7 @@
 // @match        https://skills.github.com/*
 // @match        https://gist.github.com/*
 // @match        https://www.githubstatus.com/*
-// @require      https://raw.githubusercontent.com/ChenRue/tampermonkey/main/dictionary/github-chinese-locals.js
+// @require      https://cdn.jsdelivr.net/gh/ChenRue/tampermonkey@main/dictionary/github-chinese-locals.js
 // @run-at       document-end
 // @sandbox      JavaScript
 // @grant        GM_xmlhttpRequest

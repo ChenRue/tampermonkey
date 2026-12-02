@@ -20,7 +20,8 @@
 ## 环境要求
 
 - 浏览器扩展 [Tampermonkey](https://www.tampermonkey.net/)（Chrome / Edge / Safari 均可）
-- 中文化脚本的 `@require` 指向本仓库词库快照，首次安装与更新词库时需要能访问 `raw.githubusercontent.com`；安装后词库由 Tampermonkey 缓存，日常浏览不再请求网络
+- 中文化脚本的 `@require` 指向 jsDelivr 上的本仓库词库快照，首次安装与更新词库时需要能访问 `cdn.jsdelivr.net`；安装后词库由 Tampermonkey 缓存，日常浏览不再请求网络
+- `raw.githubusercontent.com` 在部分网络下拉取 2 MB 级文件会超时，因此大文件走 jsDelivr，脚本自身的 `@downloadURL` / `@updateURL` 仍用 raw
 
 ---
 
@@ -109,7 +110,7 @@ tampermonkey/
 
 **Q：`@require` 词库加载失败怎么办？**
 
-- 首次安装或更新词库时需要访问 `raw.githubusercontent.com`，被拦截时界面完全不翻译
+- 首次安装或更新词库时需要访问 `cdn.jsdelivr.net`，被拦截时界面完全不翻译
 - 已装脚本用的是 Tampermonkey 缓存的词库副本，断网时仍可继续工作
 - 需要完全离线安装时，把 `dictionary/github-chinese-locals.js` 下载到本地，在 Tampermonkey 面板里手动改 `@require` 为本地路径
 
@@ -117,6 +118,7 @@ tampermonkey/
 
 - 从上游 `maboloshi/github-chinese` 取新的 locals 文件，覆盖 `dictionary/github-chinese-locals.js`
 - 同时把 `src/github-zh-fast-download.js` 的 `@version` 加一，否则 Tampermonkey 不会重新拉取 `@require`
+- jsDelivr 对分支地址有缓存，推送后若仍是旧词库，先访问 `https://purge.jsdelivr.net/gh/ChenRue/tampermonkey@main/dictionary/github-chinese-locals.js` 刷新缓存
 
 **Q：`Shift+F` 导出后样式丢失？**
 
