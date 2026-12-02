@@ -6,7 +6,7 @@
 // @description:en  Translate GitHub UI into Chinese, and add public-welfare acceleration links for Git Clone/SSH, Release, Raw and Code(ZIP)
 // @copyright    2021, 沙漠之子 (https://maboloshi.github.io/Blog)
 // @icon         https://github.githubassets.com/pinned-octocat.svg
-// @version      1.0.3
+// @version      1.0.4
 // @author       ChenRue（基于 沙漠之子、X.I.U 的 GPL-3.0 脚本合并维护）
 // @license      GPL-3.0
 // @match        *://github.com/*
@@ -14,7 +14,7 @@
 // @match        https://skills.github.com/*
 // @match        https://gist.github.com/*
 // @match        https://www.githubstatus.com/*
-// @require      https://greasyfork.org/scripts/435207-github-%E4%B8%AD%E6%96%87%E5%8C%96%E6%8F%92%E4%BB%B6-%E4%B8%AD%E6%96%87%E8%AF%8D%E5%BA%93%E8%A7%84%E5%88%99/code/GitHub%20%E4%B8%AD%E6%96%87%E5%8C%96%E6%8F%92%E4%BB%B6%20-%20%E4%B8%AD%E6%96%87%E8%AF%8D%E5%BA%93%E8%A7%84%E5%88%99.js?v1.9.2.4-2026-11-10
+// @require      https://raw.githubusercontent.com/ChenRue/tampermonkey/main/dictionary/github-chinese-locals.js
 // @run-at       document-end
 // @sandbox      JavaScript
 // @grant        GM_xmlhttpRequest
