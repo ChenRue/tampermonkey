@@ -31,7 +31,7 @@
 tampermonkey/
 ├── src/
 │   ├── github-zh-fast-download.js     # GitHub 中文增强 - 高速下载（中文化 + 下载加速合并版）
-│   └── shift-f-pick-element-style.js  # Shift+F 拾取元素并导出 HTML/CSS 样式
+│   └── shift-f-pick-element-style.js  # Cmd+Shift+F 拾取元素并导出 HTML/CSS 样式
 ├── dictionary/
 │   └── github-chinese-locals.js       # GitHub 中文化词库快照（来源 maboloshi/github-chinese）
 ├── Reference/                         # 脚本参考稿，不纳入仓库
@@ -53,9 +53,9 @@ tampermonkey/
 - 中文化跳过高速下载注入的按钮（`.XIU2-*`、`.fileDownLink`），避免二次翻译
 - 高速下载把加速源拼到 Git Clone/SSH、Release、Raw、Code(ZIP) 入口，源列表可在脚本内增删
 
-### `src/shift-f-pick-element-style.js` — Shift+F 拾取元素下载样式
+### `src/shift-f-pick-element-style.js` — Cmd+Shift+F 拾取元素下载样式
 
-- `Shift+F` 冻结页面：暂停 CSS/WAAPI/transition/SMIL 与音视频，拦截 `rAF`，DOM 改动暂存、解冻时补放，保证 hover 菜单、canvas、shadow DOM 保持原样
+- `Cmd+Shift+F` 冻结页面：暂停 CSS/WAAPI/transition/SMIL 与音视频，拦截 `rAF`，DOM 改动暂存、解冻时补放，保证 hover 菜单、canvas、shadow DOM 保持原样
 - 点击套用固定模板打包成完整 `.html` 文档下载；`Shift+点击` 锁定元素后用方向键在父级/子级/同级间导航，`Enter` 导出
 - 导出内容含命中样式（带 `:hover` / `::before` 等伪类）、被引用的 `@keyframes` / `@font-face` / `@property`，递归处理 `@layer` / `@import` / `@container` / `@scope` 与 CSS 嵌套
 - 跨域样式表用 `fetch` 抓取 CSS 文本，抓不到才退回计算值；URL 全量绝对化，CSS 变量提升到 `:root`
@@ -93,7 +93,7 @@ tampermonkey/
    - 或把 `src/` 下文件内容粘贴到面板新建脚本，`Ctrl/Cmd + S` 保存
    - 或在本地起 `python3 -m http.server` 提供 `.user.js` 文件，再用浏览器打开该地址
    - 注意：直接在浏览器打开 raw 链接只会显示源码（`Content-Type: text/plain`），不会触发安装
-3. 打开目标站点验证：GitHub 界面变中文、文件行出现加速下载入口、`Shift+F` 出现拾取浮层
+3. 打开目标站点验证：GitHub 界面变中文、文件行出现加速下载入口、`Cmd+Shift+F` 出现拾取浮层
 
 ---
 
@@ -122,7 +122,7 @@ tampermonkey/
 - 同时把 `src/github-zh-fast-download.js` 的 `@version` 加一，否则 Tampermonkey 不会重新拉取 `@require`
 - jsDelivr 对分支地址有缓存，推送后若仍是旧词库，先访问 `https://purge.jsdelivr.net/gh/ChenRue/tampermonkey@main/dictionary/github-chinese-locals.js` 刷新缓存
 
-**Q：`Shift+F` 导出后样式丢失？**
+**Q：`Cmd+Shift+F` 导出后样式丢失？**
 
 - 跨域样式表需要 CDN 返回 `Access-Control-Allow-Origin`，否则退回计算值兜底，伪类规则会缺失
 - 需要抓文本时启用脚本内注释掉的 `@grant GM_xmlhttpRequest` 与 `@connect *`，此时脚本运行在沙箱，`window.__lastPickElement` 挂在沙箱 window 上

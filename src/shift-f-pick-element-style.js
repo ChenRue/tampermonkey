@@ -1,8 +1,8 @@
 // ==UserScript==
-// @name         Shift+F 拾取元素下载样式（v1.1 动画采集版）
+// @name         Cmd+Shift+F 拾取元素下载样式（v1.1 动画采集版）
 // @namespace    https://github.com/ChenRue/tampermonkey
-// @version      1.2
-// @description  Shift+F 原地冻结页面（暂停 CSS/WAAPI/transition/SMIL/音视频 + 拦截 rAF + 把页面的 DOM 改动暂存、解冻时补放，所以 hover 二级菜单/canvas/shadow DOM 都保持原样）；点击套用固定模板（标题=页面 URL + body 居中重置）打包成完整 .html 文档直接下载，Shift+点击锁定元素后用 ←父级 →子级 ↑↓同级 导航、Enter 下载，另有浮动操作条；下载内容含通用样式 + 命中样式（含 :hover/:focus/::before 等伪类伪元素）+ 被引用的 @keyframes/@font-face/@property 动画与字体；递归覆盖 @layer/@import/@container/@scope 与 CSS 嵌套、adoptedStyleSheets；祖先元素上定义的 CSS 变量提升到 :root 保证 var() 可解析；跨域样式表不再只能退回计算值——用 fetch 或可选的 GM_xmlhttpRequest 把 CSS 文本抓回来，按来源地址绝对化 url()、递归内联 @import，再用 constructable stylesheet 解析成同源可读的样式表，规则照常参与收集，抓不到才按计算值兜底；URL 全量绝对化——CSS 的 url() 与 HTML 的 src/href/srcset/poster/style 等属性都会被补全：协议相对 //host/x → https://host/x，根相对 /obj/x → 当前域名 + /obj/x，其余相对路径按样式表地址/页面地址解析；CSS变量只保留被引用的、相同选择器合并、空块丢弃、HTML剥脚本/嵌套style、规则去重、格式化缩进；依赖片段外祖先/兄弟或 html 属性的选择器（.theme .flex、[data-theme=dark] 这类）在导出前按「片段内命中同一批元素」改写成等价形式，避免导出后整批规则失配；v1.1 起额外把脚本动画（element.animate / new Animation / 动画库内部的 WAAPI）读 getKeyframes()+getTiming() 还原成 @keyframes + animation 长写带出，导出后由 CSS 重播（rAF/canvas/WebGL/Lottie 这类逐帧绘制没有时间轴可还原，只剩静态帧）；导出样式按选择器合并去重（同一选择器只输出一条、重复声明后写覆盖、完全相同的规则只留一份），HTML 按块级结构缩进格式化（行内元素与文本保持原样，不改动有语义的空格）
+// @version      1.3
+// @description  Cmd+Shift+F 原地冻结页面（暂停 CSS/WAAPI/transition/SMIL/音视频 + 拦截 rAF + 把页面的 DOM 改动暂存、解冻时补放，所以 hover 二级菜单/canvas/shadow DOM 都保持原样）；点击套用固定模板（标题=页面 URL + body 居中重置）打包成完整 .html 文档直接下载，Shift+点击锁定元素后用 ←父级 →子级 ↑↓同级 导航、Enter 下载，另有浮动操作条；下载内容含通用样式 + 命中样式（含 :hover/:focus/::before 等伪类伪元素）+ 被引用的 @keyframes/@font-face/@property 动画与字体；递归覆盖 @layer/@import/@container/@scope 与 CSS 嵌套、adoptedStyleSheets；祖先元素上定义的 CSS 变量提升到 :root 保证 var() 可解析；跨域样式表不再只能退回计算值——用 fetch 或可选的 GM_xmlhttpRequest 把 CSS 文本抓回来，按来源地址绝对化 url()、递归内联 @import，再用 constructable stylesheet 解析成同源可读的样式表，规则照常参与收集，抓不到才按计算值兜底；URL 全量绝对化——CSS 的 url() 与 HTML 的 src/href/srcset/poster/style 等属性都会被补全：协议相对 //host/x → https://host/x，根相对 /obj/x → 当前域名 + /obj/x，其余相对路径按样式表地址/页面地址解析；CSS变量只保留被引用的、相同选择器合并、空块丢弃、HTML剥脚本/嵌套style、规则去重、格式化缩进；依赖片段外祖先/兄弟或 html 属性的选择器（.theme .flex、[data-theme=dark] 这类）在导出前按「片段内命中同一批元素」改写成等价形式，避免导出后整批规则失配；v1.1 起额外把脚本动画（element.animate / new Animation / 动画库内部的 WAAPI）读 getKeyframes()+getTiming() 还原成 @keyframes + animation 长写带出，导出后由 CSS 重播（rAF/canvas/WebGL/Lottie 这类逐帧绘制没有时间轴可还原，只剩静态帧）；导出样式按选择器合并去重（同一选择器只输出一条、重复声明后写覆盖、完全相同的规则只留一份），HTML 按块级结构缩进格式化（行内元素与文本保持原样，不改动有语义的空格）
 // @author       ChenRue
 // @match        *://*/*
 // @homepageURL  https://github.com/ChenRue/tampermonkey
@@ -2175,7 +2175,7 @@
         highlightOverlay = createHighlightOverlay();
         pickerBar = createPickerBar();
         document.body.style.cursor = 'crosshair';
-        console.log('✅拾取器开启（Shift+F）：页面已原地冻结（动画暂停 + DOM 改动暂存）' +
+        console.log('✅拾取器开启（Cmd+Shift+F）：页面已原地冻结（动画暂停 + DOM 改动暂存）' +
             '；点击=下载，Shift+点击=锁定元素后 ←父级 →子级 ↑同级上一个 ↓同级下一个，Enter 下载，ESC 解锁/退出');
     }
 
@@ -2197,7 +2197,7 @@
     }
 
     document.addEventListener('keydown', function(e) {
-        if (e.shiftKey && e.code === 'KeyF' && !e.repeat && !pickerActive) {
+        if (e.metaKey && e.shiftKey && e.code === 'KeyF' && !e.repeat && !pickerActive) {
             e.preventDefault();
             e.stopPropagation();
             startPicker();
